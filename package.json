@@ -1,0 +1,17 @@
+{
+  "name": "seima",
+  "version": "1.0.0",
+  "description": "Šeimos darbų, pirkinių ir planų programėlė",
+  "scripts": {
+    "build": "node build.mjs",
+    "icons": "node make-icons.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^11.10.0"
+  },
+  "private": true
+}

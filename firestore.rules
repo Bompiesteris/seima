@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isMember(fid) {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/families/$(fid)/members/$(request.auth.uid));
+    }
+    match /families/{fid} {
+      allow get, create: if request.auth != null;
+      allow update: if isMember(fid);
+
+      match /members/{uid} {
+        allow read: if isMember(fid);
+        allow create, update: if request.auth != null && request.auth.uid == uid;
+        allow delete: if isMember(fid);
+      }
+      match /{col}/{id} {
+        allow read, write: if col != 'members' && isMember(fid);
+      }
+    }
+  }
+}
